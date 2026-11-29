@@ -48,8 +48,8 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-CeIwvkR6.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B0CHWTUk.css">
+    <script type="module" crossorigin src="./assets/index-Djd8dvAw.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DKYqjRMX.css">
   </head>
   <body>
     <div class="shell">
@@ -117,29 +117,11 @@
         <button
           type="button"
           role="tab"
-          id="tab-button-planner"
-          aria-controls="tab-planner"
-          data-tab="planner"
-        >
-          Planner
-        </button>
-        <button
-          type="button"
-          role="tab"
           id="tab-button-plan"
           aria-controls="tab-plan"
           data-tab="plan"
         >
           Add &amp; edit
-        </button>
-        <button
-          type="button"
-          role="tab"
-          id="tab-button-focus"
-          aria-controls="tab-focus"
-          data-tab="focus"
-        >
-          Focus
         </button>
         <button
           type="button"
@@ -724,137 +706,130 @@
             </button>
           </figure>
         </div>
-      </div>
-
-      <div
-        class="panel"
-        id="tab-focus"
-        role="tabpanel"
-        aria-labelledby="tab-button-focus"
-        hidden
-      >
-        <div class="panel-head">
-          <h2>Focus</h2>
-        </div>
-        <div class="panel-body">
-          <div class="focus" id="focus">
-            <div id="focus-idle">
-              <p class="panel-intro" id="focus-intro"></p>
-              <div class="pomodoro-lengths">
-                <div>
-                  <label for="focus-length">Focus (minutes)</label>
-                  <input
-                    type="number"
-                    id="focus-length"
-                    min="5"
-                    max="120"
-                    step="1"
-                  />
+        <details class="focus-section" id="focus-details">
+          <summary>Focus timer</summary>
+          <div class="panel-body">
+            <div class="focus" id="focus">
+              <div id="focus-idle">
+                <p class="panel-intro" id="focus-intro"></p>
+                <div class="pomodoro-lengths">
+                  <div>
+                    <label for="focus-length">Focus (minutes)</label>
+                    <input
+                      type="number"
+                      id="focus-length"
+                      min="5"
+                      max="120"
+                      step="1"
+                    />
+                  </div>
+                  <div>
+                    <label for="short-break-length">Short break</label>
+                    <input
+                      type="number"
+                      id="short-break-length"
+                      min="1"
+                      max="60"
+                      step="1"
+                    />
+                  </div>
+                  <div>
+                    <label for="long-break-length">Long break</label>
+                    <input
+                      type="number"
+                      id="long-break-length"
+                      min="1"
+                      max="60"
+                      step="1"
+                    />
+                  </div>
                 </div>
-                <div>
-                  <label for="short-break-length">Short break</label>
+                <div class="form-error" id="lengths-error" role="alert"></div>
+                <div class="length-suggestion" id="lengths-suggestion" hidden>
+                  <span id="lengths-suggestion-text"></span>
+                  <button
+                    type="button"
+                    class="small secondary"
+                    id="lengths-suggestion-apply"
+                  >
+                    Use these
+                  </button>
+                </div>
+                <label for="focus-assignment">Working on</label>
+                <select id="focus-assignment"></select>
+                <p class="hint">
+                  Pick an assignment and each focus round you finish is added to
+                  it. Only finished rounds count, and only while this page is
+                  open.
+                </p>
+                <button type="button" id="focus-pomodoro">
+                  Start Pomodoro
+                </button>
+                <label for="focus-minutes">Or a single timer (minutes)</label>
+                <div class="inline-form">
                   <input
                     type="number"
-                    id="short-break-length"
+                    id="focus-minutes"
                     min="1"
-                    max="60"
+                    max="180"
                     step="1"
+                    value="25"
                   />
+                  <button type="button" class="secondary" id="focus-start">
+                    Start timer
+                  </button>
                 </div>
-                <div>
-                  <label for="long-break-length">Long break</label>
-                  <input
-                    type="number"
-                    id="long-break-length"
-                    min="1"
-                    max="60"
-                    step="1"
-                  />
+                <div class="form-error" id="focus-error" role="alert"></div>
+              </div>
+              <div id="focus-running" hidden>
+                <div class="focus-label" id="focus-label"></div>
+                <div class="focus-phase" id="focus-phase"></div>
+                <div class="focus-dial" id="focus-dial">
+                  <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <circle class="dial-track" cx="50" cy="50" r="45"></circle>
+                    <circle
+                      class="dial-progress"
+                      id="focus-ring"
+                      cx="50"
+                      cy="50"
+                      r="45"
+                    ></circle>
+                  </svg>
+                  <div class="focus-time" id="focus-time" role="timer"></div>
+                </div>
+                <div class="focus-next" id="focus-next"></div>
+                <div class="focus-actions">
+                  <button type="button" class="secondary" id="focus-stop">
+                    Stop
+                  </button>
+                  <button type="button" class="secondary" id="focus-full">
+                    Full-screen timer
+                  </button>
+                  <button
+                    type="button"
+                    class="secondary"
+                    id="focus-exit-full"
+                    hidden
+                  >
+                    Exit full screen
+                  </button>
                 </div>
               </div>
-              <div class="form-error" id="lengths-error" role="alert"></div>
-              <div class="length-suggestion" id="lengths-suggestion" hidden>
-                <span id="lengths-suggestion-text"></span>
-                <button
-                  type="button"
-                  class="small secondary"
-                  id="lengths-suggestion-apply"
-                >
-                  Use these
-                </button>
-              </div>
-              <label for="focus-assignment">Working on</label>
-              <select id="focus-assignment"></select>
-              <p class="hint">
-                Pick an assignment and each focus round you finish is added to
-                it. Only finished rounds count, and only while this page is
-                open.
-              </p>
-              <button type="button" id="focus-pomodoro">Start Pomodoro</button>
-              <label for="focus-minutes">Or a single timer (minutes)</label>
-              <div class="inline-form">
-                <input
-                  type="number"
-                  id="focus-minutes"
-                  min="1"
-                  max="180"
-                  step="1"
-                  value="25"
-                />
-                <button type="button" class="secondary" id="focus-start">
-                  Start timer
-                </button>
-              </div>
-              <div class="form-error" id="focus-error" role="alert"></div>
+              <div class="focus-message" id="focus-message" role="status"></div>
+              <button type="button" class="small" id="focus-silence" hidden>
+                Stop sound
+              </button>
+              <button
+                type="button"
+                class="secondary small"
+                id="focus-mark-done"
+                hidden
+              >
+                Mark block done
+              </button>
             </div>
-            <div id="focus-running" hidden>
-              <div class="focus-label" id="focus-label"></div>
-              <div class="focus-phase" id="focus-phase"></div>
-              <div class="focus-dial" id="focus-dial">
-                <svg viewBox="0 0 100 100" aria-hidden="true">
-                  <circle class="dial-track" cx="50" cy="50" r="45"></circle>
-                  <circle
-                    class="dial-progress"
-                    id="focus-ring"
-                    cx="50"
-                    cy="50"
-                    r="45"
-                  ></circle>
-                </svg>
-                <div class="focus-time" id="focus-time" role="timer"></div>
-              </div>
-              <div class="focus-next" id="focus-next"></div>
-              <div class="focus-actions">
-                <button type="button" class="secondary" id="focus-stop">
-                  Stop
-                </button>
-                <button type="button" class="secondary" id="focus-full">
-                  Full-screen timer
-                </button>
-                <button
-                  type="button"
-                  class="secondary"
-                  id="focus-exit-full"
-                  hidden
-                >
-                  Exit full screen
-                </button>
-              </div>
-            </div>
-            <div class="focus-message" id="focus-message" role="status"></div>
-            <button type="button" class="small" id="focus-silence" hidden>
-              Stop sound
-            </button>
-            <button
-              type="button"
-              class="secondary small"
-              id="focus-mark-done"
-              hidden
-            >
-              Mark block done
-            </button>
           </div>
-        </div>
+        </details>
       </div>
 
       <div
@@ -1058,6 +1033,26 @@
       >
         <div class="panel-head">
           <h2>Your plan</h2>
+          <div class="view-switch" role="group" aria-label="Calendar view">
+            <button
+              type="button"
+              class="secondary small"
+              id="view-grid"
+              aria-pressed="true"
+            >
+              Grid
+            </button>
+            <button
+              type="button"
+              class="secondary small"
+              id="view-list"
+              aria-pressed="false"
+            >
+              List
+            </button>
+          </div>
+        </div>
+        <div id="calendar-grid-view">
           <div class="week-nav">
             <button class="secondary" id="wk-prev" aria-label="Previous week">
               &larr;
@@ -1067,31 +1062,21 @@
               &rarr;
             </button>
           </div>
-        </div>
-        <div class="legend" id="legend"></div>
-        <div class="grid-wrap">
-          <div class="week-grid" id="week-grid"></div>
-        </div>
-        <div class="calendar-export">
-          <button type="button" class="secondary" id="export-calendar">
-            Download calendar file
-          </button>
-          <div class="hint" id="export-note">
-            Saves your planned study, workouts and exams so you can add them to
-            Apple Calendar, Google Calendar or Outlook.
+          <div class="legend" id="legend"></div>
+          <div class="grid-wrap">
+            <div class="week-grid" id="week-grid"></div>
+          </div>
+          <div class="calendar-export">
+            <button type="button" class="secondary" id="export-calendar">
+              Download calendar file
+            </button>
+            <div class="hint" id="export-note">
+              Saves your planned study, workouts and exams so you can add them
+              to Apple Calendar, Google Calendar or Outlook.
+            </div>
           </div>
         </div>
-      </div>
-
-      <div
-        class="panel"
-        id="tab-planner"
-        role="tabpanel"
-        aria-labelledby="tab-button-planner"
-        hidden
-      >
-        <div class="panel-head">
-          <h2>Weekly planner</h2>
+        <div id="calendar-list-view" hidden>
           <div class="week-nav">
             <button
               class="secondary"
@@ -1105,13 +1090,13 @@
               &rarr;
             </button>
           </div>
+          <div class="hint">
+            Each day lists what is due that day, like a paper planner. Add or
+            change assignments in the Add &amp; edit tab.
+          </div>
+          <div class="planner-summary" id="planner-summary" role="status"></div>
+          <ol class="planner-days" id="planner-days"></ol>
         </div>
-        <div class="hint">
-          Each day lists what is due that day, like a paper planner. Add or
-          change assignments in the Add &amp; edit tab.
-        </div>
-        <div class="planner-summary" id="planner-summary" role="status"></div>
-        <ol class="planner-days" id="planner-days"></ol>
       </div>
 
       <footer class="note">
