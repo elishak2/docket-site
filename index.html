@@ -48,8 +48,8 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-D0w-KskW.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DKYqjRMX.css">
+    <script type="module" crossorigin src="./assets/index-BsPyrWdP.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dj1dpx2N.css">
   </head>
   <body>
     <div class="shell">
@@ -814,6 +814,31 @@
                     Exit full screen
                   </button>
                 </div>
+              </div>
+              <div class="ambient" id="ambient-controls">
+                <label for="ambient-sound">Background sound</label>
+                <div class="inline-form">
+                  <select id="ambient-sound"></select>
+                  <button
+                    type="button"
+                    class="secondary small"
+                    id="ambient-preview"
+                  >
+                    Preview
+                  </button>
+                </div>
+                <label for="ambient-volume">Volume</label>
+                <input
+                  type="range"
+                  id="ambient-volume"
+                  min="0"
+                  max="100"
+                  step="5"
+                />
+                <p class="hint">
+                  Plays during focus rounds only and pauses for breaks. The
+                  sounds are made by your browser, so they work offline.
+                </p>
               </div>
               <div class="focus-message" id="focus-message" role="status"></div>
               <button type="button" class="small" id="focus-silence" hidden>
