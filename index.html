@@ -48,8 +48,8 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-BJ-o6sRZ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DwidXSwG.css">
+    <script type="module" crossorigin src="./assets/index-gE0uEHhP.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CeqSh8Hq.css">
   </head>
   <body>
     <div class="shell">
@@ -685,12 +685,171 @@
 
           <div class="today-summary" id="today-summary" role="status"></div>
           <div class="today-week" id="today-week"></div>
+          <div class="today-done-note" id="today-done-note" role="status"></div>
           <ul class="today-list" id="today-list"></ul>
           <div class="skip-status" id="skip-status" hidden>
             <span id="skip-text"></span>
             <button type="button" class="ghost" id="undo-skip">Undo</button>
           </div>
           <div class="empty-note" id="today-next"></div>
+          <details class="focus-section" id="focus-details">
+            <summary>Focus timer and background sounds (rain, lo-fi)</summary>
+            <div class="focus-body">
+              <div class="focus" id="focus">
+                <div id="focus-idle">
+                  <p class="panel-intro" id="focus-intro"></p>
+                  <div class="pomodoro-lengths">
+                    <div>
+                      <label for="focus-length">Focus (minutes)</label>
+                      <input
+                        type="number"
+                        id="focus-length"
+                        min="5"
+                        max="120"
+                        step="1"
+                      />
+                    </div>
+                    <div>
+                      <label for="short-break-length">Short break</label>
+                      <input
+                        type="number"
+                        id="short-break-length"
+                        min="1"
+                        max="60"
+                        step="1"
+                      />
+                    </div>
+                    <div>
+                      <label for="long-break-length">Long break</label>
+                      <input
+                        type="number"
+                        id="long-break-length"
+                        min="1"
+                        max="60"
+                        step="1"
+                      />
+                    </div>
+                  </div>
+                  <div class="form-error" id="lengths-error" role="alert"></div>
+                  <div class="length-suggestion" id="lengths-suggestion" hidden>
+                    <span id="lengths-suggestion-text"></span>
+                    <button
+                      type="button"
+                      class="small secondary"
+                      id="lengths-suggestion-apply"
+                    >
+                      Use these
+                    </button>
+                  </div>
+                  <label for="focus-assignment">Working on</label>
+                  <select id="focus-assignment"></select>
+                  <p class="hint">
+                    Pick an assignment and each focus round you finish is added
+                    to it. Only finished rounds count, and only while this page
+                    is open.
+                  </p>
+                  <button type="button" id="focus-pomodoro">
+                    Start Pomodoro
+                  </button>
+                  <label for="focus-minutes">Or a single timer (minutes)</label>
+                  <div class="inline-form">
+                    <input
+                      type="number"
+                      id="focus-minutes"
+                      min="1"
+                      max="180"
+                      step="1"
+                      value="25"
+                    />
+                    <button type="button" class="secondary" id="focus-start">
+                      Start timer
+                    </button>
+                  </div>
+                  <div class="form-error" id="focus-error" role="alert"></div>
+                </div>
+                <div id="focus-running" hidden>
+                  <div class="focus-label" id="focus-label"></div>
+                  <div class="focus-phase" id="focus-phase"></div>
+                  <div class="focus-dial" id="focus-dial">
+                    <svg viewBox="0 0 100 100" aria-hidden="true">
+                      <circle
+                        class="dial-track"
+                        cx="50"
+                        cy="50"
+                        r="45"
+                      ></circle>
+                      <circle
+                        class="dial-progress"
+                        id="focus-ring"
+                        cx="50"
+                        cy="50"
+                        r="45"
+                      ></circle>
+                    </svg>
+                    <div class="focus-time" id="focus-time" role="timer"></div>
+                  </div>
+                  <div class="focus-next" id="focus-next"></div>
+                  <div class="focus-actions">
+                    <button type="button" class="secondary" id="focus-stop">
+                      Stop
+                    </button>
+                    <button type="button" class="secondary" id="focus-full">
+                      Full-screen timer
+                    </button>
+                    <button
+                      type="button"
+                      class="secondary"
+                      id="focus-exit-full"
+                      hidden
+                    >
+                      Exit full screen
+                    </button>
+                  </div>
+                </div>
+                <div class="ambient" id="ambient-controls">
+                  <label for="ambient-sound">Background sound</label>
+                  <div class="inline-form">
+                    <select id="ambient-sound"></select>
+                    <button
+                      type="button"
+                      class="secondary small"
+                      id="ambient-preview"
+                    >
+                      Preview
+                    </button>
+                  </div>
+                  <label for="ambient-volume">Volume</label>
+                  <input
+                    type="range"
+                    id="ambient-volume"
+                    min="0"
+                    max="100"
+                    step="5"
+                  />
+                  <p class="hint">
+                    Plays during focus rounds only and pauses for breaks. The
+                    sounds are made by your browser, so they work offline.
+                  </p>
+                </div>
+                <div
+                  class="focus-message"
+                  id="focus-message"
+                  role="status"
+                ></div>
+                <button type="button" class="small" id="focus-silence" hidden>
+                  Stop sound
+                </button>
+                <button
+                  type="button"
+                  class="secondary small"
+                  id="focus-mark-done"
+                  hidden
+                >
+                  Mark block done
+                </button>
+              </div>
+            </div>
+          </details>
           <div class="today-habits">
             <h3 class="progress-heading">Today's habits</h3>
             <ul class="habit-list" id="today-habit-list"></ul>
@@ -712,155 +871,6 @@
             </button>
           </figure>
         </div>
-        <details class="focus-section" id="focus-details">
-          <summary>Focus timer</summary>
-          <div class="panel-body">
-            <div class="focus" id="focus">
-              <div id="focus-idle">
-                <p class="panel-intro" id="focus-intro"></p>
-                <div class="pomodoro-lengths">
-                  <div>
-                    <label for="focus-length">Focus (minutes)</label>
-                    <input
-                      type="number"
-                      id="focus-length"
-                      min="5"
-                      max="120"
-                      step="1"
-                    />
-                  </div>
-                  <div>
-                    <label for="short-break-length">Short break</label>
-                    <input
-                      type="number"
-                      id="short-break-length"
-                      min="1"
-                      max="60"
-                      step="1"
-                    />
-                  </div>
-                  <div>
-                    <label for="long-break-length">Long break</label>
-                    <input
-                      type="number"
-                      id="long-break-length"
-                      min="1"
-                      max="60"
-                      step="1"
-                    />
-                  </div>
-                </div>
-                <div class="form-error" id="lengths-error" role="alert"></div>
-                <div class="length-suggestion" id="lengths-suggestion" hidden>
-                  <span id="lengths-suggestion-text"></span>
-                  <button
-                    type="button"
-                    class="small secondary"
-                    id="lengths-suggestion-apply"
-                  >
-                    Use these
-                  </button>
-                </div>
-                <label for="focus-assignment">Working on</label>
-                <select id="focus-assignment"></select>
-                <p class="hint">
-                  Pick an assignment and each focus round you finish is added to
-                  it. Only finished rounds count, and only while this page is
-                  open.
-                </p>
-                <button type="button" id="focus-pomodoro">
-                  Start Pomodoro
-                </button>
-                <label for="focus-minutes">Or a single timer (minutes)</label>
-                <div class="inline-form">
-                  <input
-                    type="number"
-                    id="focus-minutes"
-                    min="1"
-                    max="180"
-                    step="1"
-                    value="25"
-                  />
-                  <button type="button" class="secondary" id="focus-start">
-                    Start timer
-                  </button>
-                </div>
-                <div class="form-error" id="focus-error" role="alert"></div>
-              </div>
-              <div id="focus-running" hidden>
-                <div class="focus-label" id="focus-label"></div>
-                <div class="focus-phase" id="focus-phase"></div>
-                <div class="focus-dial" id="focus-dial">
-                  <svg viewBox="0 0 100 100" aria-hidden="true">
-                    <circle class="dial-track" cx="50" cy="50" r="45"></circle>
-                    <circle
-                      class="dial-progress"
-                      id="focus-ring"
-                      cx="50"
-                      cy="50"
-                      r="45"
-                    ></circle>
-                  </svg>
-                  <div class="focus-time" id="focus-time" role="timer"></div>
-                </div>
-                <div class="focus-next" id="focus-next"></div>
-                <div class="focus-actions">
-                  <button type="button" class="secondary" id="focus-stop">
-                    Stop
-                  </button>
-                  <button type="button" class="secondary" id="focus-full">
-                    Full-screen timer
-                  </button>
-                  <button
-                    type="button"
-                    class="secondary"
-                    id="focus-exit-full"
-                    hidden
-                  >
-                    Exit full screen
-                  </button>
-                </div>
-              </div>
-              <div class="ambient" id="ambient-controls">
-                <label for="ambient-sound">Background sound</label>
-                <div class="inline-form">
-                  <select id="ambient-sound"></select>
-                  <button
-                    type="button"
-                    class="secondary small"
-                    id="ambient-preview"
-                  >
-                    Preview
-                  </button>
-                </div>
-                <label for="ambient-volume">Volume</label>
-                <input
-                  type="range"
-                  id="ambient-volume"
-                  min="0"
-                  max="100"
-                  step="5"
-                />
-                <p class="hint">
-                  Plays during focus rounds only and pauses for breaks. The
-                  sounds are made by your browser, so they work offline.
-                </p>
-              </div>
-              <div class="focus-message" id="focus-message" role="status"></div>
-              <button type="button" class="small" id="focus-silence" hidden>
-                Stop sound
-              </button>
-              <button
-                type="button"
-                class="secondary small"
-                id="focus-mark-done"
-                hidden
-              >
-                Mark block done
-              </button>
-            </div>
-          </div>
-        </details>
       </div>
 
       <div
@@ -1122,8 +1132,10 @@
             </button>
           </div>
           <div class="hint">
-            Each day lists what is due that day, like a paper planner. Add or
-            change assignments in the Add &amp; edit tab.
+            Each day lists your lectures, study blocks, workouts and what is
+            due, like a paper planner. Tick study blocks and workouts as you do
+            them, from today on. Add or change assignments in the Add &amp; edit
+            tab.
           </div>
           <div class="planner-summary" id="planner-summary" role="status"></div>
           <ol class="planner-days" id="planner-days"></ol>
