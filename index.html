@@ -48,8 +48,8 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-BsPyrWdP.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Dj1dpx2N.css">
+    <script type="module" crossorigin src="./assets/index-BJ-o6sRZ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DwidXSwG.css">
   </head>
   <body>
     <div class="shell">
@@ -243,121 +243,127 @@
               <span class="count-pill" id="assign-count">0</span>
             </div>
             <div class="panel-body">
-              <form id="assign-form">
-                <div class="form-mode" id="assign-mode" hidden>
-                  Editing <strong id="assign-mode-name"></strong> — your logged
-                  hours and finished study blocks are kept.
-                </div>
-
-                <label for="a-kind">Type</label>
-                <select id="a-kind">
-                  <option value="assignment">Assignment</option>
-                  <option value="exam">Exam</option>
-                </select>
-
-                <label for="a-name" id="a-name-label">Assignment</label>
-                <input
-                  type="text"
-                  id="a-name"
-                  placeholder="Problem Set 4"
-                  required
-                />
-
-                <label for="a-course">Course</label>
-                <select id="a-course"></select>
-                <div class="hint course-hint" hidden>
-                  No courses yet? Type one in the Quick add box above, or add it
-                  in the Courses box lower on this page, then pick it here.
-                </div>
-
-                <div class="row2">
-                  <div>
-                    <label for="a-due-date" id="a-due-date-label"
-                      >Due date</label
-                    >
-                    <input type="date" id="a-due-date" required />
-                  </div>
-                  <div>
-                    <label for="a-due-time" id="a-due-time-label"
-                      >Due time</label
-                    >
-                    <input type="time" id="a-due-time" value="23:59" />
-                  </div>
-                </div>
-
-                <label for="a-hours" id="a-hours-label"
-                  >Estimated hours needed</label
-                >
-                <input
-                  type="number"
-                  id="a-hours"
-                  min="0.5"
-                  max="200"
-                  step="0.5"
-                  value="2"
-                  required
-                />
-
-                <label for="a-priority">Priority</label>
-                <select id="a-priority">
-                  <option value="high">High</option>
-                  <option value="normal" selected>Normal</option>
-                  <option value="low">Low</option>
-                </select>
-                <div class="hint">
-                  Only a label to help you spot what matters most. Study time is
-                  still planned by due date.
-                </div>
-
-                <div class="exam-only" hidden>
-                  <div class="row2">
-                    <div>
-                      <label for="a-exam-minutes">Exam length (minutes)</label>
-                      <input
-                        type="number"
-                        id="a-exam-minutes"
-                        min="15"
-                        max="480"
-                        step="15"
-                        value="90"
-                      />
-                    </div>
-                    <div>
-                      <label for="a-study-days"
-                        >Start studying (days before)</label
-                      >
-                      <input
-                        type="number"
-                        id="a-study-days"
-                        min="1"
-                        max="60"
-                        step="1"
-                        value="7"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div class="submit-row">
-                  <button type="submit" id="assign-submit">
-                    Add assignment
-                  </button>
-                  <button
-                    type="button"
-                    class="secondary cancel-button"
-                    id="assign-cancel"
-                    hidden
-                  >
-                    Cancel
-                  </button>
-                </div>
-                <div class="form-error" id="assign-error" role="alert"></div>
-              </form>
-
               <ul class="assign-list" id="assign-list"></ul>
               <div class="empty-note" id="assign-empty">
-                No assignments yet — add your first one above.
+                No assignments yet — add your first one with Quick add above.
               </div>
+              <details class="more-options" id="assign-more">
+                <summary>
+                  Add or edit with more options (exam, priority, due time)
+                </summary>
+                <form id="assign-form">
+                  <div class="form-mode" id="assign-mode" hidden>
+                    Editing <strong id="assign-mode-name"></strong> — your
+                    logged hours and finished study blocks are kept.
+                  </div>
+
+                  <label for="a-kind">Type</label>
+                  <select id="a-kind">
+                    <option value="assignment">Assignment</option>
+                    <option value="exam">Exam</option>
+                  </select>
+
+                  <label for="a-name" id="a-name-label">Assignment</label>
+                  <input
+                    type="text"
+                    id="a-name"
+                    placeholder="Problem Set 4"
+                    required
+                  />
+
+                  <label for="a-course">Course</label>
+                  <select id="a-course"></select>
+                  <div class="hint course-hint" hidden>
+                    No courses yet? Type one in the Quick add box above, or add
+                    it in the Courses box lower on this page, then pick it here.
+                  </div>
+
+                  <div class="row2">
+                    <div>
+                      <label for="a-due-date" id="a-due-date-label"
+                        >Due date</label
+                      >
+                      <input type="date" id="a-due-date" required />
+                    </div>
+                    <div>
+                      <label for="a-due-time" id="a-due-time-label"
+                        >Due time</label
+                      >
+                      <input type="time" id="a-due-time" value="23:59" />
+                    </div>
+                  </div>
+
+                  <label for="a-hours" id="a-hours-label"
+                    >Estimated hours needed</label
+                  >
+                  <input
+                    type="number"
+                    id="a-hours"
+                    min="0.5"
+                    max="200"
+                    step="0.5"
+                    value="2"
+                    required
+                  />
+
+                  <label for="a-priority">Priority</label>
+                  <select id="a-priority">
+                    <option value="high">High</option>
+                    <option value="normal" selected>Normal</option>
+                    <option value="low">Low</option>
+                  </select>
+                  <div class="hint">
+                    Only a label to help you spot what matters most. Study time
+                    is still planned by due date.
+                  </div>
+
+                  <div class="exam-only" hidden>
+                    <div class="row2">
+                      <div>
+                        <label for="a-exam-minutes"
+                          >Exam length (minutes)</label
+                        >
+                        <input
+                          type="number"
+                          id="a-exam-minutes"
+                          min="15"
+                          max="480"
+                          step="15"
+                          value="90"
+                        />
+                      </div>
+                      <div>
+                        <label for="a-study-days"
+                          >Start studying (days before)</label
+                        >
+                        <input
+                          type="number"
+                          id="a-study-days"
+                          min="1"
+                          max="60"
+                          step="1"
+                          value="7"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="submit-row">
+                    <button type="submit" id="assign-submit">
+                      Add assignment
+                    </button>
+                    <button
+                      type="button"
+                      class="secondary cancel-button"
+                      id="assign-cancel"
+                      hidden
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                  <div class="form-error" id="assign-error" role="alert"></div>
+                </form>
+              </details>
             </div>
           </div>
 
