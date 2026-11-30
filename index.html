@@ -48,8 +48,8 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-CTxaxvMf.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BscYNDlp.css">
+    <script type="module" crossorigin src="./assets/index-BaL2Non-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ClbBgv2A.css">
   </head>
   <body>
     <div class="shell">
@@ -231,6 +231,15 @@
               A new course is created for you as you type it. Due at 11:59 PM;
               use the full form below for an exam, another time, or priority.
             </div>
+            <div class="exam-shortcut">
+              <button
+                type="button"
+                class="secondary small"
+                id="add-exam-shortcut"
+              >
+                Adding an exam? Start here
+              </button>
+            </div>
             <div class="form-error" id="quick-error" role="alert"></div>
             <div class="quick-status" id="quick-status" role="status"></div>
           </div>
@@ -362,6 +371,11 @@
                     </button>
                   </div>
                   <div class="form-error" id="assign-error" role="alert"></div>
+                  <div
+                    class="quick-status"
+                    id="assign-status"
+                    role="status"
+                  ></div>
                 </form>
               </details>
             </div>
@@ -472,7 +486,7 @@
 
                 <div class="submit-row">
                   <button type="submit" class="secondary" id="busy-submit">
-                    Block this time every week
+                    Save commitment
                   </button>
                   <button
                     type="button"
@@ -971,6 +985,7 @@
             </div>
           </div>
           <div class="today-streak" id="progress-streak-note"></div>
+          <div class="week-status" id="week-status" role="status"></div>
 
           <h3 class="progress-heading">Weekly study goal</h3>
           <div
