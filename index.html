@@ -48,8 +48,8 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-BaL2Non-.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-ClbBgv2A.css">
+    <script type="module" crossorigin src="./assets/index-Cv1pYORN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ADGx5-8x.css">
   </head>
   <body>
     <div class="shell">
@@ -211,7 +211,17 @@
               </div>
               <div>
                 <label for="q-date">Due</label>
-                <input type="date" id="q-date" required />
+                <input
+                  type="text"
+                  id="q-date"
+                  placeholder="12/4"
+                  autocomplete="off"
+                />
+                <div
+                  class="date-preview"
+                  id="q-date-preview"
+                  aria-live="polite"
+                ></div>
               </div>
               <div>
                 <label for="q-hours">Hours</label>
@@ -260,7 +270,7 @@
                 <summary>
                   Add or edit with more options (exam, priority, due time)
                 </summary>
-                <form id="assign-form">
+                <form id="assign-form" novalidate>
                   <div class="form-mode" id="assign-mode" hidden>
                     Editing <strong id="assign-mode-name"></strong> — your
                     logged hours and finished study blocks are kept.
@@ -292,7 +302,17 @@
                       <label for="a-due-date" id="a-due-date-label"
                         >Due date</label
                       >
-                      <input type="date" id="a-due-date" required />
+                      <input
+                        type="text"
+                        id="a-due-date"
+                        placeholder="12/4"
+                        autocomplete="off"
+                      />
+                      <div
+                        class="date-preview"
+                        id="a-due-date-preview"
+                        aria-live="polite"
+                      ></div>
                     </div>
                     <div>
                       <label for="a-due-time" id="a-due-time-label"
