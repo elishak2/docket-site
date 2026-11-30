@@ -48,8 +48,8 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-D6a_IsZZ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CxAEKpy7.css">
+    <script type="module" crossorigin src="./assets/index-COpBXuFB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BDhJ98T-.css">
   </head>
   <body>
     <div class="shell">
@@ -236,6 +236,26 @@
                 />
               </div>
               <button type="submit" id="q-submit">Add</button>
+              <div class="quick-repeat">
+                <label class="repeat-check">
+                  <input type="checkbox" id="q-repeat" />
+                  Repeats every week
+                </label>
+                <div class="quick-repeat-until" id="q-repeat-until-row" hidden>
+                  <label for="q-repeat-until">until</label>
+                  <input
+                    type="text"
+                    id="q-repeat-until"
+                    placeholder="12/18"
+                    autocomplete="off"
+                  />
+                  <div
+                    class="date-preview"
+                    id="q-repeat-until-preview"
+                    aria-live="polite"
+                  ></div>
+                </div>
+              </div>
             </form>
             <div class="hint">
               A new course is created for you as you type it. Due at 11:59 PM;
@@ -291,10 +311,16 @@
                   />
 
                   <label for="a-course">Course</label>
-                  <select id="a-course"></select>
-                  <div class="hint course-hint" hidden>
-                    No courses yet? Type one in the Quick add box above, or add
-                    it in the Courses box lower on this page, then pick it here.
+                  <input
+                    type="text"
+                    id="a-course"
+                    list="q-courses"
+                    placeholder="MATH 210"
+                    autocomplete="off"
+                  />
+                  <div class="hint">
+                    Pick one of your courses, or type a new one and it is
+                    created for you. Leave it blank for no course.
                   </div>
 
                   <div class="row2">
