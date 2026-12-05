@@ -48,8 +48,8 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-Daacc5RA.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CrP-c3wY.css">
+    <script type="module" crossorigin src="./assets/index-IrgWt8Oo.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-zyQnMmId.css">
   </head>
   <body>
     <div class="shell">
@@ -750,11 +750,37 @@
         hidden
       >
         <div class="panel-head">
-          <h2>Today</h2>
+          <h2 id="today-title">Today</h2>
           <span class="today-date" id="today-date"></span>
         </div>
         <div class="panel-body">
-          <div class="welcome" id="welcome" hidden>
+          <div class="day-nav">
+            <button
+              type="button"
+              class="secondary small"
+              id="day-prev"
+              aria-label="Previous day"
+            >
+              ← Previous day
+            </button>
+            <button
+              type="button"
+              class="secondary small"
+              id="day-back-today"
+              hidden
+            >
+              Back to today
+            </button>
+            <button
+              type="button"
+              class="secondary small"
+              id="day-next"
+              aria-label="Next day"
+            >
+              Next day →
+            </button>
+          </div>
+          <div class="welcome" id="welcome" data-today-only hidden>
             <button
               type="button"
               class="ghost small welcome-close"
@@ -766,18 +792,29 @@
             <div class="welcome-day" id="welcome-day"></div>
             <div class="welcome-line" id="welcome-line"></div>
           </div>
-          <div class="today-streak" id="today-streak"></div>
+          <div class="today-streak" id="today-streak" data-today-only></div>
 
-          <div class="today-summary" id="today-summary" role="status"></div>
-          <div class="today-week" id="today-week"></div>
+          <div
+            class="today-summary"
+            id="today-summary"
+            data-today-only
+            role="status"
+          ></div>
+          <div class="today-week" id="today-week" data-today-only></div>
           <ul
             class="today-exams"
             id="today-exams"
+            data-today-only
             aria-label="Upcoming exams"
           ></ul>
-          <div class="today-done-note" id="today-done-note" role="status"></div>
+          <div
+            class="today-done-note"
+            id="today-done-note"
+            data-today-only
+            role="status"
+          ></div>
           <ul class="today-list" id="today-list"></ul>
-          <div class="skip-status" id="skip-status" hidden>
+          <div class="skip-status" id="skip-status" data-today-only hidden>
             <span id="skip-text"></span>
             <button type="button" class="ghost" id="undo-skip">Undo</button>
           </div>
@@ -785,18 +822,18 @@
             <span id="move-text"></span>
             <button type="button" class="ghost" id="undo-move">Undo</button>
           </div>
-          <div class="replan">
+          <div class="replan" data-today-only>
             <button type="button" class="secondary" id="replan-button">
               Re-plan from now
             </button>
             <div class="hint" id="replan-note"></div>
           </div>
-          <div class="skip-status" id="replan-status" hidden>
+          <div class="skip-status" id="replan-status" data-today-only hidden>
             <span id="replan-text"></span>
             <button type="button" class="ghost" id="undo-replan">Undo</button>
           </div>
-          <div class="empty-note" id="today-next"></div>
-          <details class="focus-section" id="focus-details">
+          <div class="empty-note" id="today-next" data-today-only></div>
+          <details class="focus-section" id="focus-details" data-today-only>
             <summary>Focus timer and background sounds (rain, lo-fi)</summary>
             <div class="focus-body">
               <div class="focus" id="focus">
@@ -954,12 +991,12 @@
               </div>
             </div>
           </details>
-          <div class="today-habits">
+          <div class="today-habits" data-today-only>
             <h3 class="progress-heading">Today's habits</h3>
             <ul class="habit-list" id="today-habit-list"></ul>
             <div class="form-error" id="today-habit-error" role="alert"></div>
           </div>
-          <div class="rest-day">
+          <div class="rest-day" data-today-only>
             <button
               type="button"
               class="secondary"
@@ -967,7 +1004,7 @@
             ></button>
             <div class="hint" id="rest-day-note"></div>
           </div>
-          <figure class="quote" id="quote">
+          <figure class="quote" id="quote" data-today-only>
             <blockquote class="quote-text" id="quote-text"></blockquote>
             <figcaption class="quote-author" id="quote-author"></figcaption>
             <button type="button" class="ghost small" id="quote-another">
