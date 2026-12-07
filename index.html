@@ -53,7 +53,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Lexend:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-2f1lQpEw.js"></script>
+    <script type="module" crossorigin src="./assets/index-BF6k-agh.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-Dsn--AEY.css">
   </head>
   <body>
@@ -97,12 +97,6 @@
           </button>
         </div>
       </dialog>
-
-      <details id="warn-banner" class="warn-banner">
-        <summary id="warn-summary"></summary>
-        <ul class="warn-list" id="warn-list"></ul>
-        <p class="warn-advice" id="warn-advice"></p>
-      </details>
 
       <div class="tabs" role="tablist" aria-label="Sections">
         <button
@@ -160,6 +154,12 @@
           Ask
         </button>
       </div>
+
+      <details id="warn-banner" class="warn-banner">
+        <summary id="warn-summary"></summary>
+        <ul class="warn-list" id="warn-list"></ul>
+        <p class="warn-advice" id="warn-advice"></p>
+      </details>
 
       <div
         id="tab-plan"
@@ -846,7 +846,6 @@
             data-today-only
             role="status"
           ></div>
-          <ul class="today-list" id="today-list"></ul>
           <div class="skip-status" id="skip-status" data-today-only hidden>
             <span id="skip-text"></span>
             <button type="button" class="ghost" id="undo-skip">Undo</button>
@@ -855,15 +854,16 @@
             <span id="move-text"></span>
             <button type="button" class="ghost" id="undo-move">Undo</button>
           </div>
+          <div class="skip-status" id="replan-status" data-today-only hidden>
+            <span id="replan-text"></span>
+            <button type="button" class="ghost" id="undo-replan">Undo</button>
+          </div>
+          <ul class="today-list" id="today-list"></ul>
           <div class="replan" data-today-only>
             <button type="button" class="secondary" id="replan-button">
               Re-plan from now
             </button>
             <div class="hint" id="replan-note"></div>
-          </div>
-          <div class="skip-status" id="replan-status" data-today-only hidden>
-            <span id="replan-text"></span>
-            <button type="button" class="ghost" id="undo-replan">Undo</button>
           </div>
           <div class="empty-note" id="today-next" data-today-only></div>
           <details class="focus-section" id="focus-details" data-today-only>
