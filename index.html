@@ -53,8 +53,8 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Lexend:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-B47DbiI7.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-kf4nawCg.css">
+    <script type="module" crossorigin src="./assets/index-rv850pyJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-fbiuQqJu.css">
   </head>
   <body>
     <div class="shell">
@@ -66,6 +66,9 @@
         </div>
         <div class="top-side">
           <div class="today-label" id="today-label"></div>
+          <button type="button" class="small secondary" id="profile-button">
+            🪐 Your profile
+          </button>
           <button type="button" class="small ghost" id="theme-button"></button>
           <div
             class="accent-picker"
@@ -82,6 +85,31 @@
         <span class="account-text" id="account-text" role="status"></span>
         <button type="button" class="small" id="account-button"></button>
       </div>
+
+      <dialog id="profile-dialog" class="sync-dialog">
+        <h2>Your profile</h2>
+        <label for="profile-name">Your name</label>
+        <input
+          type="text"
+          id="profile-name"
+          maxlength="20"
+          autocomplete="off"
+          placeholder="What should the app call you?"
+        />
+        <label id="profile-avatar-label">Your picture</label>
+        <div
+          class="avatar-picker"
+          id="avatar-picker"
+          role="radiogroup"
+          aria-labelledby="profile-avatar-label"
+        ></div>
+        <div class="sync-choices">
+          <button type="button" id="profile-save">Save</button>
+          <button type="button" class="secondary" id="profile-cancel">
+            Cancel
+          </button>
+        </div>
+      </dialog>
 
       <dialog id="sync-dialog" class="sync-dialog">
         <h2>Which copy should we keep?</h2>
